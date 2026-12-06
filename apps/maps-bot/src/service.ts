@@ -991,7 +991,10 @@ export class MapsService {
       else {
         await ptero!.updateWipe(uuid, wipe, s.cdnUrl, wantBp);
         const after = wipeForDate(await ptero!.listWipes(uuid), cycle.wipeAt);
-        if (after && after.level === s.cdnUrl && !!after.blueprints === wantBp) [synced, note] = [true, `ссылка обновлена, Wipe Blueprints ${bpText}`];
+        // Расширение пересоздаёт команды задачи из нашего запроса: пропажа команд — тревога, а не успех.
+        const lost = (wipe.commands?.length ?? 0) - (after?.commands?.length ?? 0);
+        if (after && lost > 0) note = `ссылка записана, но в задаче пропали команды (${lost}): проверь задачу вайпа в панели`;
+        else if (after && after.level === s.cdnUrl && !!after.blueprints === wantBp) [synced, note] = [true, `ссылка обновлена, Wipe Blueprints ${bpText}`];
         else note = "запись отправлена, но панель показывает другие значения";
       }
     } catch (err) {
