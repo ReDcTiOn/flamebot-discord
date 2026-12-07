@@ -8,7 +8,7 @@
 #   notice-bot — бот объявлений о вайпах (Telegram, Discord, ВКонтакте, gamestores)
 #   panel      — веб-панель
 
-FROM node:22-alpine AS deps
+FROM node:25-alpine AS deps
 RUN apk add --no-cache openssl && corepack enable
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
@@ -40,7 +40,7 @@ COPY apps/link-bot apps/link-bot
 RUN chmod -R a+rX apps/link-bot
 RUN pnpm -F link-bot build
 
-FROM node:22-alpine AS link-bot
+FROM node:25-alpine AS link-bot
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
@@ -63,7 +63,7 @@ COPY apps/rating-bot apps/rating-bot
 RUN chmod -R a+rX apps/rating-bot
 RUN pnpm -F rating-bot build
 
-FROM node:22-alpine AS rating-bot
+FROM node:25-alpine AS rating-bot
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
@@ -85,7 +85,7 @@ COPY apps/online-bot apps/online-bot
 RUN chmod -R a+rX apps/online-bot
 RUN pnpm -F online-bot build
 
-FROM node:22-alpine AS online-bot
+FROM node:25-alpine AS online-bot
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
@@ -107,7 +107,7 @@ COPY apps/giveaway-bot apps/giveaway-bot
 RUN chmod -R a+rX apps/giveaway-bot
 RUN pnpm -F giveaway-bot build
 
-FROM node:22-alpine AS giveaway-bot
+FROM node:25-alpine AS giveaway-bot
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
@@ -129,7 +129,7 @@ COPY apps/maps-bot apps/maps-bot
 RUN chmod -R a+rX apps/maps-bot
 RUN pnpm -F maps-bot build
 
-FROM node:22-alpine AS maps-bot
+FROM node:25-alpine AS maps-bot
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
@@ -151,7 +151,7 @@ COPY apps/notice-bot apps/notice-bot
 RUN chmod -R a+rX apps/notice-bot
 RUN pnpm -F notice-bot build
 
-FROM node:22-alpine AS notice-bot
+FROM node:25-alpine AS notice-bot
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production
 WORKDIR /app
@@ -174,7 +174,7 @@ RUN chmod -R a+rX apps/panel
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm -F panel build
 
-FROM node:22-alpine AS panel
+FROM node:25-alpine AS panel
 RUN apk add --no-cache openssl
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
